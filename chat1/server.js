@@ -19,9 +19,15 @@ app.use(express.json({limit: "5mb"}));
 app.use(express.static("public"));
 app.use(morgan("dev"));
 
+const path= require("path");
+app.use(express.static(path.join(__dirname, "public")));
+
 app.use("/api/chat", chatRoutes);
 
-app.get("/", (req,res)=>res.end("Chat API Running"));
+
+app.get("/", (req,res)=>{
+    res.sendFile(path.join(__dirname, "public", "index.html"));
+});
 
 app.use(errorMiddleware);
 
